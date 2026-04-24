@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Integrative Network Modelling Lab — Nguyen Group</title>
+  <meta name="description" content="Integrative Network Modelling Lab led by Professor Lan K. Nguyen. Computational Systems Oncology at SAiGENCI, the University of Adelaide." />
+  <meta name="theme-color" content="#0a1929" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <!-- Decorative ODE background motif -->
+  <div class="ode-backdrop" aria-hidden="true">
+    <span>dS/dt = k<sub>1</sub>·E·R − k<sub>-1</sub>·S</span>
+    <span>dY/dt = V<sub>max</sub>·X / (K<sub>m</sub> + X) − k<sub>deg</sub>·Y</span>
+    <span>∂[YAP]/∂t = α − β·[YAP]·[LATS]</span>
+    <span>J = V<sub>f</sub>·(A·B − P·Q/K<sub>eq</sub>) / (K<sub>ia</sub>·K<sub>b</sub> + K<sub>b</sub>·A + K<sub>a</sub>·B + A·B)</span>
+    <span>dp/dt = ∇·(D∇p) − v·∇p + R(p)</span>
+    <span>ẋ = f(x, θ, u);  y = g(x) + ε</span>
+  </div>
+
+  <!-- Navigation -->
+  <header class="nav" id="nav">
+    <a class="brand" href="#top" aria-label="Home">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="2.4" fill="currentColor"/>
+        <circle cx="6" cy="8" r="2" fill="currentColor"/>
+        <circle cx="34" cy="9" r="2" fill="currentColor"/>
+        <circle cx="32" cy="32" r="2" fill="currentColor"/>
+        <circle cx="7" cy="30" r="2" fill="currentColor"/>
+        <g stroke="currentColor" stroke-width="1" fill="none" opacity="0.7">
+          <line x1="20" y1="20" x2="6" y2="8"/>
+          <line x1="20" y1="20" x2="34" y2="9"/>
+          <line x1="20" y1="20" x2="32" y2="32"/>
+          <line x1="20" y1="20" x2="7" y2="30"/>
+          <line x1="6" y1="8" x2="34" y2="9"/>
+          <line x1="32" y1="32" x2="7" y2="30"/>
+        </g>
+      </svg>
+      <span class="brand-text">
+        <b>Nguyen Lab</b>
+        <em>Integrative Network Modelling</em>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="#team">Team</a>
+      <a href="#funding">Funding</a>
+      <a href="#join">Join Us</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <canvas id="network-canvas" aria-hidden="true"></canvas>
+    <div class="hero-inner">
+      <div class="eyebrow" data-reveal>
+        <span class="dot"></span>
+        Computational Systems Oncology · SAiGENCI · University of Adelaide
+      </div>
+      <h1 data-reveal>
+        Integrative <span class="grad">Network Modelling</span> of
+        <br/>Cancer Cell Signalling.
+      </h1>
+      <p class="lede" data-reveal>
+        We combine predictive mathematical modelling, bioinformatics and wet-lab
+        experimentation to understand how signalling networks govern cellular
+        decisions — and how they fail in cancer. Our goal is to turn quantitative
+        network insight into rational, testable therapeutic strategies.
+      </p>
+      <div class="hero-cta" data-reveal>
+        <a class="btn" href="#research">Explore the research →</a>
+        <a class="btn ghost" href="#publications">Selected publications</a>
+      </div>
+      <div class="hero-meta" data-reveal>
+        <div><b>h-index 37</b><span>Google Scholar</span></div>
+        <div><b>75+</b><span>indexed publications</span></div>
+        <div><b>A$5.5M+</b><span>competitive funding as CIA</span></div>
+        <div><b>MACSYS</b><span>ARC Centre of Excellence, CI</span></div>
+      </div>
+    </div>
+    <div class="scroll-cue" aria-hidden="true"><span></span></div>
+  </section>
+
+  <!-- About -->
+  <section class="section" id="about">
+    <div class="container grid-2">
+      <div data-reveal>
+        <div class="kicker">About the Principal Investigator</div>
+        <h2>Professor Lan K. Nguyen</h2>
+        <p>
+          Professor Nguyen is Program Leader of Computational Systems Oncology at the
+          South Australian immunoGENomics Cancer Institute (SAiGENCI), University of
+          Adelaide, and heads the Integrative Network Modelling Lab. He is a Chief
+          Investigator of the ARC Centre of Excellence in the Mathematical Analysis of
+          Cellular Systems (MACSYS).
+        </p>
+        <p>
+          His research develops integrative, systems-based frameworks that couple
+          mechanistic mathematical modelling — principally ordinary differential
+          equations — with quantitative experimentation, bioinformatics and machine
+          learning. The laboratory studies how signalling networks rewire under
+          oncogenic stress and therapeutic perturbation, with the aim of identifying
+          durable, rational combination strategies against adaptive drug resistance.
+        </p>
+        <p>
+          Before joining Adelaide in 2024, Professor Nguyen led the Network Biology
+          Laboratory at the Monash Biomedicine Discovery Institute (2015–2024) and
+          trained as a postdoctoral researcher at Systems Biology Ireland, University
+          College Dublin. He holds a PhD in Computational Systems Biology from Lincoln
+          University, New Zealand.
+        </p>
+
+        <ul class="pillbar">
+          <li>Systems biology</li>
+          <li>ODE modelling</li>
+          <li>Network inference</li>
+          <li>Drug resistance</li>
+          <li>Precision oncology</li>
+          <li>Digital twins</li>
+        </ul>
+      </div>
+
+      <aside class="card profile-card" data-reveal>
+        <div class="profile-photo" aria-hidden="true">
+          <svg viewBox="0 0 120 120">
+            <defs>
+              <linearGradient id="pg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#14b8a6"/>
+                <stop offset="100%" stop-color="#0ea5e9"/>
+              </linearGradient>
+            </defs>
+            <circle cx="60" cy="60" r="56" fill="url(#pg)" opacity="0.12"/>
+            <circle cx="60" cy="60" r="44" fill="none" stroke="url(#pg)" stroke-width="1"/>
+            <g fill="#9ce7d8" opacity="0.85">
+              <circle cx="60" cy="22" r="3"/>
+              <circle cx="96" cy="48" r="3"/>
+              <circle cx="84" cy="92" r="3"/>
+              <circle cx="34" cy="92" r="3"/>
+              <circle cx="22" cy="48" r="3"/>
+              <circle cx="60" cy="60" r="4"/>
+            </g>
+            <g stroke="#9ce7d8" stroke-width="0.8" fill="none" opacity="0.6">
+              <line x1="60" y1="22" x2="60" y2="60"/>
+              <line x1="96" y1="48" x2="60" y2="60"/>
+              <line x1="84" y1="92" x2="60" y2="60"/>
+              <line x1="34" y1="92" x2="60" y2="60"/>
+              <line x1="22" y1="48" x2="60" y2="60"/>
+            </g>
+          </svg>
+        </div>
+        <dl class="kv">
+          <dt>Position</dt><dd>Professor; Program Leader, Computational Systems Oncology</dd>
+          <dt>Institute</dt><dd>SAiGENCI, University of Adelaide</dd>
+          <dt>ORCID</dt><dd><a href="https://orcid.org/0000-0003-4040-7705" target="_blank" rel="noopener">0000-0003-4040-7705</a></dd>
+          <dt>Profile</dt><dd><a href="https://researchers.adelaide.edu.au/profile/lan.nguyen" target="_blank" rel="noopener">researchers.adelaide.edu.au</a></dd>
+          <dt>Scholar</dt><dd><a href="https://scholar.google.co.uk/citations?user=ulWmfwsAAAAJ" target="_blank" rel="noopener">Google Scholar</a></dd>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Research themes -->
+  <section class="section alt" id="research">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div class="kicker">Research Programme</div>
+        <h2>From network dynamics to precision therapy</h2>
+        <p class="sub">
+          Five interlocking themes bind our work, each combining mechanistic
+          modelling with targeted experimentation. We treat cellular signalling as
+          an interconnected system, not an isolated pathway.
+        </p>
+      </div>
+
+      <div class="cards">
+        <article class="card theme" data-reveal>
+          <div class="theme-icon">
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <circle cx="8" cy="10" r="2"/><circle cx="20" cy="6" r="2"/>
+              <circle cx="32" cy="14" r="2"/><circle cx="26" cy="28" r="2"/>
+              <circle cx="12" cy="30" r="2"/>
+              <path d="M8 10 L20 6 L32 14 L26 28 L12 30 Z" fill="none" stroke="currentColor" stroke-width="0.8"/>
+            </svg>
+          </div>
+          <h3>Adaptive drug resistance &amp; network remodelling</h3>
+          <p>
+            Dissecting how cancer signalling networks rewire in response to targeted
+            therapy, and how feedback topology shapes the emergence of adaptive
+            resistance over clinically relevant timescales.
+          </p>
+        </article>
+
+        <article class="card theme" data-reveal>
+          <div class="theme-icon">
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <path d="M6 8 Q20 14 34 8 M6 20 Q20 26 34 20 M6 32 Q20 38 34 32" fill="none" stroke="currentColor" stroke-width="1"/>
+              <circle cx="20" cy="11" r="1.5"/><circle cx="20" cy="23" r="1.5"/><circle cx="20" cy="35" r="1.5"/>
+            </svg>
+          </div>
+          <h3>YAP/Hippo and PI3K–AKT–mTOR dynamics</h3>
+          <p>
+            Quantitative ODE models of mechanosensitive YAP transcriptional control
+            and growth-factor driven AKT–mTOR regulation, validated through
+            phosphoproteomics and live-cell imaging.
+          </p>
+        </article>
+
+        <article class="card theme" data-reveal>
+          <div class="theme-icon">
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <rect x="6" y="16" width="28" height="8" rx="2" fill="none" stroke="currentColor"/>
+              <path d="M10 20 L14 16 L18 24 L22 16 L26 24 L30 20" fill="none" stroke="currentColor" stroke-width="1"/>
+            </svg>
+          </div>
+          <h3>T-cell receptor signalling &amp; immuno-oncology</h3>
+          <p>
+            Modelling TCR signal integration, thresholding and feedback in
+            physiological and tumour contexts, in support of rational engineering
+            of T-cell function for cancer immunotherapy.
+          </p>
+        </article>
+
+        <article class="card theme" data-reveal>
+          <div class="theme-icon">
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <circle cx="20" cy="20" r="12" fill="none" stroke="currentColor"/>
+              <path d="M8 20 H32 M20 8 V32" stroke="currentColor"/>
+              <circle cx="14" cy="14" r="1.5"/><circle cx="26" cy="14" r="1.5"/>
+              <circle cx="14" cy="26" r="1.5"/><circle cx="26" cy="26" r="1.5"/>
+            </svg>
+          </div>
+          <h3>Rational combination &amp; optimally-timed therapy</h3>
+          <p>
+            Using in-silico network perturbation — including our SynDISCO
+            framework — to identify synergistic drug combinations and
+            temporally-scheduled dosing regimens that pre-empt resistance.
+          </p>
+        </article>
+
+        <article class="card theme" data-reveal>
+          <div class="theme-icon">
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <path d="M6 30 Q13 6 20 30 T34 30" fill="none" stroke="currentColor" stroke-width="1"/>
+              <circle cx="6" cy="30" r="1.5"/><circle cx="34" cy="30" r="1.5"/>
+            </svg>
+          </div>
+          <h3>Biomarker discovery with machine learning</h3>
+          <p>
+            Integrating mechanistic simulations with supervised learning to
+            nominate mechanistically interpretable response biomarkers for
+            targeted and combination therapies.
+          </p>
+        </article>
+
+        <article class="card theme" data-reveal>
+          <div class="theme-icon">
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <rect x="6" y="6" width="12" height="28" rx="1" fill="none" stroke="currentColor"/>
+              <rect x="22" y="6" width="12" height="28" rx="1" fill="none" stroke="currentColor"/>
+              <path d="M12 12 H12 M12 20 H12 M12 28 H12 M28 12 H28 M28 20 H28 M28 28 H28" stroke="currentColor"/>
+              <path d="M18 10 L22 12 M18 18 L22 20 M18 26 L22 28" stroke="currentColor" stroke-dasharray="1 2"/>
+            </svg>
+          </div>
+          <h3>Digital twins for personalised oncology</h3>
+          <p>
+            Building patient-specific computational models that integrate molecular
+            and clinical data — a foundation for simulation-guided, personalised
+            therapeutic decision-making.
+          </p>
+        </article>
+      </div>
+
+      <!-- Methods strip -->
+      <div class="methods" data-reveal>
+        <div class="methods-head">Methods across the group</div>
+        <div class="methods-grid">
+          <span>ODE &amp; mass-action modelling</span>
+          <span>Parameter estimation</span>
+          <span>Global sensitivity analysis</span>
+          <span>Bifurcation analysis</span>
+          <span>Agent-based modelling</span>
+          <span>Phosphoproteomics</span>
+          <span>RPPA</span>
+          <span>CRISPR &amp; siRNA</span>
+          <span>Live-cell imaging</span>
+          <span>Bulk &amp; single-cell RNA-seq</span>
+          <span>Bayesian inference</span>
+          <span>Deep learning</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Publications -->
+  <section class="section" id="publications">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div class="kicker">Selected Publications</div>
+        <h2>Representative work</h2>
+        <p class="sub">
+          A curated selection spanning mechanistic modelling, experimental
+          validation and translational application. The complete publication list is
+          maintained on Google Scholar.
+        </p>
+      </div>
+
+      <ol class="pubs">
+        <li data-reveal>
+          <div class="pub-year">2025</div>
+          <div class="pub-body">
+            <p class="pub-title">CAMK2 activation is a vulnerability in triple-negative breast cancer.</p>
+            <p class="pub-meta">Yang <i>et al.</i> · <b>Nature Communications</b></p>
+          </div>
+        </li>
+        <li data-reveal>
+          <div class="pub-year">2024</div>
+          <div class="pub-body">
+            <p class="pub-title">p21-driven adaptive resistance shapes response to targeted therapy.</p>
+            <p class="pub-meta">Yip <i>et al.</i> · <b>npj Precision Oncology</b></p>
+          </div>
+        </li>
+        <li data-reveal>
+          <div class="pub-year">2024</div>
+          <div class="pub-body">
+            <p class="pub-title">Multi-scale coordination of YAP transcriptional activity.</p>
+            <p class="pub-meta">Ghomlaghi <i>et al.</i> · <b>iScience</b></p>
+          </div>
+        </li>
+        <li data-reveal>
+          <div class="pub-year">2024</div>
+          <div class="pub-body">
+            <p class="pub-title">FGFR4 signalling as a therapeutic axis in cancer.</p>
+            <p class="pub-meta">Shin <i>et al.</i> · <b>Cancer Research</b></p>
+          </div>
+        </li>
+        <li data-reveal>
+          <div class="pub-year">2021</div>
+          <div class="pub-body">
+            <p class="pub-title">AKT-mediated phosphorylation of a metabolic regulator.</p>
+            <p class="pub-meta">Kearney <i>et al.</i> · <b>eLife</b></p>
+          </div>
+        </li>
+        <li data-reveal>
+          <div class="pub-year">2019</div>
+          <div class="pub-body">
+            <p class="pub-title">A global redox proteome and phosphoproteome identifies a redox switch in AKT.</p>
+            <p class="pub-meta">Su <i>et al.</i> · <b>Nature Communications</b></p>
+          </div>
+        </li>
+        <li data-reveal>
+          <div class="pub-year">2018</div>
+          <div class="pub-body">
+            <p class="pub-title">EGFR–PYK2–c-Met network interactions drive resistance to targeted therapy.</p>
+            <p class="pub-meta">Shin <i>et al.</i> · <b>PLOS Computational Biology</b></p>
+          </div>
+        </li>
+        <li data-reveal>
+          <div class="pub-year">2016</div>
+          <div class="pub-body">
+            <p class="pub-title">Bistability in Rac1–PAK–RhoA signalling governs cytoskeletal dynamics and motility switches.</p>
+            <p class="pub-meta">Byrne, Monsefi, Dawson <i>et al.</i> · <b>Cell Systems</b></p>
+          </div>
+        </li>
+        <li data-reveal>
+          <div class="pub-year">2014</div>
+          <div class="pub-body">
+            <p class="pub-title">Protein interaction switches coordinate Raf-1 and MST2/Hippo signalling.</p>
+            <p class="pub-meta">Romano, Nguyen, Matallanas <i>et al.</i> · <b>Nature Cell Biology</b></p>
+          </div>
+        </li>
+        <li data-reveal>
+          <div class="pub-year">2013</div>
+          <div class="pub-body">
+            <p class="pub-title">When ubiquitination meets phosphorylation: a systems-biology perspective on EGFR/MAPK signalling.</p>
+            <p class="pub-meta">Nguyen, Kolch, Kholodenko · <b>Cell Communication and Signaling</b></p>
+          </div>
+        </li>
+      </ol>
+      <p class="more-link" data-reveal>
+        <a href="https://scholar.google.co.uk/citations?user=ulWmfwsAAAAJ" target="_blank" rel="noopener">Full list on Google Scholar →</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section class="section alt" id="team">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div class="kicker">People</div>
+        <h2>Team</h2>
+        <p class="sub">
+          The laboratory brings together computational and experimental
+          researchers. A group photograph and individual member pages will be added
+          shortly.
+        </p>
+      </div>
+
+      <div class="team-grid">
+        <article class="card person" data-reveal>
+          <div class="avatar" aria-hidden="true">LN</div>
+          <h3>Prof Lan K. Nguyen</h3>
+          <p class="role">Principal Investigator</p>
+          <p>Professor, Program Leader, Computational Systems Oncology.</p>
+        </article>
+        <article class="card person" data-reveal>
+          <div class="avatar placeholder" aria-hidden="true"></div>
+          <h3>Postdoctoral Researchers</h3>
+          <p class="role">Computational &amp; experimental</p>
+          <p>Recruitment ongoing — see <a href="#join">Join Us</a>.</p>
+        </article>
+        <article class="card person" data-reveal>
+          <div class="avatar placeholder" aria-hidden="true"></div>
+          <h3>PhD Students</h3>
+          <p class="role">Adelaide cohort</p>
+          <p>Projects in cancer systems biology and predictive modelling for precision medicine.</p>
+        </article>
+        <article class="card person" data-reveal>
+          <div class="avatar placeholder" aria-hidden="true"></div>
+          <h3>Alumni</h3>
+          <p class="role">Monash &amp; UCD lineage</p>
+          <p>Former lab members now in academia and industry worldwide.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Funding -->
+  <section class="section" id="funding">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div class="kicker">Support</div>
+        <h2>Funding &amp; grants</h2>
+        <p class="sub">
+          Our work has been supported by the Australian Research Council, the
+          National Breast Cancer Foundation, the Victorian Cancer Agency and
+          Cancer Council Victoria, among others.
+        </p>
+      </div>
+
+      <ul class="grants">
+        <li data-reveal>
+          <b>ARC Centre of Excellence (MACSYS)</b>
+          <span>Chief Investigator · 2023–2029 · A$35M centre award</span>
+        </li>
+        <li data-reveal>
+          <b>National Breast Cancer Foundation Investigator Grant</b>
+          <span>A$800,000</span>
+        </li>
+        <li data-reveal>
+          <b>Victorian Cancer Agency Mid-Career Fellowship</b>
+          <span>2019–2023 · A$600,000</span>
+        </li>
+        <li data-reveal>
+          <b>ARC Discovery Project</b>
+          <span>A$421,362</span>
+        </li>
+        <li data-reveal>
+          <b>Cancer Council Victoria Venture Grant</b>
+          <span>A$480,000</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Join -->
+  <section class="section alt" id="join">
+    <div class="container join-grid">
+      <div data-reveal>
+        <div class="kicker">Openings</div>
+        <h2>Join us</h2>
+        <p>
+          We welcome enquiries from prospective PhD students, postdoctoral
+          researchers and visiting scholars with backgrounds in applied
+          mathematics, computational biology, bioinformatics, biochemistry or
+          molecular cell biology.
+        </p>
+        <p>
+          A strong candidate will be curious about mechanism, rigorous about
+          quantitative reasoning, and keen to work at the interface of modelling
+          and experiment.
+        </p>
+        <a class="btn" href="#contact">Contact the lab →</a>
+      </div>
+      <div class="card join-card" data-reveal>
+        <h3>What we look for</h3>
+        <ul class="ticks">
+          <li>Comfort with ODE/dynamical-systems thinking, or willingness to learn it</li>
+          <li>Programming in Python, MATLAB, Julia or R</li>
+          <li>Experience with omics data analysis (welcome, not required)</li>
+          <li>Wet-lab training in cell biology or biochemistry (for experimental roles)</li>
+          <li>Clear scientific writing in English</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section" id="contact">
+    <div class="container grid-2">
+      <div data-reveal>
+        <div class="kicker">Contact</div>
+        <h2>Get in touch</h2>
+        <p>
+          For research enquiries, collaboration proposals or student applications,
+          please contact the Principal Investigator directly. Please include a
+          brief CV and a short statement of research interests.
+        </p>
+        <dl class="kv">
+          <dt>Email</dt><dd><a href="mailto:lan.nguyen@adelaide.edu.au">lan.nguyen@adelaide.edu.au</a></dd>
+          <dt>Address</dt><dd>SAiGENCI, The University of Adelaide, Adelaide SA 5005, Australia</dd>
+          <dt>University profile</dt><dd><a href="https://researchers.adelaide.edu.au/profile/lan.nguyen" target="_blank" rel="noopener">researchers.adelaide.edu.au</a></dd>
+        </dl>
+      </div>
+      <aside class="card contact-card" data-reveal>
+        <svg viewBox="0 0 120 80" aria-hidden="true" class="dna">
+          <g stroke="currentColor" stroke-width="1" fill="none">
+            <path d="M10 10 C 30 30, 30 50, 10 70"/>
+            <path d="M40 10 C 20 30, 20 50, 40 70"/>
+            <path d="M50 10 C 70 30, 70 50, 50 70"/>
+            <path d="M80 10 C 60 30, 60 50, 80 70"/>
+            <path d="M90 10 C 110 30, 110 50, 90 70"/>
+          </g>
+          <g fill="currentColor">
+            <circle cx="20" cy="20" r="1.5"/><circle cx="30" cy="20" r="1.5"/>
+            <circle cx="20" cy="40" r="1.5"/><circle cx="30" cy="40" r="1.5"/>
+            <circle cx="20" cy="60" r="1.5"/><circle cx="30" cy="60" r="1.5"/>
+            <circle cx="60" cy="20" r="1.5"/><circle cx="70" cy="20" r="1.5"/>
+            <circle cx="60" cy="40" r="1.5"/><circle cx="70" cy="40" r="1.5"/>
+            <circle cx="60" cy="60" r="1.5"/><circle cx="70" cy="60" r="1.5"/>
+          </g>
+        </svg>
+        <p>Integrative Network Modelling Lab</p>
+        <p class="muted">Computational Systems Oncology · SAiGENCI · The University of Adelaide</p>
+      </aside>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Integrative Network Modelling Lab, The University of Adelaide.</p>
+      <p class="muted">Site built with HTML, CSS and vanilla JavaScript. Deployed via GitHub Pages.</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
